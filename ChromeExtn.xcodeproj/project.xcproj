@@ -26,6 +26,13 @@
         },
       ],
     },
+    {
+      "path": "Extension",
+      "type": "folder",
+      "target-membership": [
+        "ChromeExtn/resources",
+      ],
+    },
     { "kind": "folder", "path": "ChromeExtnTests", "target-membership": [ "ChromeExtnTests" ] },
     { "kind": "folder", "path": "ChromeExtnUITests", "target-membership": [ "ChromeExtnUITests" ] },
     {

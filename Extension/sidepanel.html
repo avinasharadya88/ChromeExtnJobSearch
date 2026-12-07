@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HumanResume ATS Categorizer</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-row">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="" class="brand-icon" />
+        <div>
+          <h1>HumanResume ATS</h1>
+          <p class="subtitle">Job Search Categorizer</p>
+        </div>
+      </div>
+      <div class="header-metrics">
+        <span id="avgBadge" class="pill pill-neutral" title="Rolling average ATS score across saved jobs">Avg: --</span>
+        <span id="profileBadge" class="pill pill-warn" title="Loaded candidate profile status">Profile: Checking</span>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="analyze" role="tab" aria-selected="true">Analyze</button>
+      <button class="tab" data-tab="pipeline" role="tab" aria-selected="false">Pipeline &amp; Avg</button>
+      <button class="tab" data-tab="settings" role="tab" aria-selected="false">Profile &amp; AI</button>
+    </nav>
+  </header>
+
+  <main class="content">
+    <!-- ANALYZE TAB -->
+    <section id="tab-analyze" class="tab-panel active">
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Target Job Posting</h2>
+          <button id="captureBtn" class="btn btn-secondary btn-sm">Capture Active Tab</button>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Job Title</span>
+            <input id="jobTitle" type="text" placeholder="e.g. Senior Product Manager" />
+          </label>
+          <label class="field">
+            <span>Company</span>
+            <input id="jobCompany" type="text" placeholder="e.g. Acme Aviation" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Job Description</span>
+          <textarea id="jobDescription" rows="6" placeholder="Click 'Capture Active Tab' on a job posting, or paste the job description here..."></textarea>
+        </label>
+        <div class="action-row">
+          <button id="analyzeLocalBtn" class="btn btn-primary">Analyze (Local)</button>
+          <button id="analyzeHybridBtn" class="btn btn-accent">Hybrid AI Analyze</button>
+        </div>
+        <p id="statusLine" class="status-line"></p>
+      </div>
+
+      <div id="resultCard" class="card hidden">
+        <div class="score-hero">
+          <div class="score-circle" id="scoreCircle">
+            <span id="scoreValue">0</span>
+            <small>/ 100</small>
+          </div>
+          <div class="score-meta">
+            <div class="badge-row">
+              <span id="categoryBadge" class="tier-badge">--</span>
+              <span id="trackBadge" class="pill pill-neutral">--</span>
+            </div>
+            <p id="avgDeltaText" class="muted small"></p>
+            <p class="disclaimer">Estimated ATS compatibility (not an employer ATS result).</p>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>Weighted Score Breakdown</h3>
+          <div id="breakdownList" class="breakdown-list"></div>
+        </div>
+
+        <div class="section-block">
+          <h3>Present Keywords</h3>
+          <div id="presentKeywords" class="chip-wrap"></div>
+        </div>
+
+        <div class="section-block">
+          <h3>Missing / Underrepresented</h3>
+          <div id="missingKeywords" class="chip-wrap"></div>
+        </div>
+
+        <div class="section-block">
+          <h3>Highest-Impact Changes</h3>
+          <ul id="impactList" class="bullet-list"></ul>
+        </div>
+
+        <div class="section-block">
+          <h3>Honest Gaps</h3>
+          <ul id="gapsList" class="bullet-list"></ul>
+        </div>
+
+        <div id="tailoredSummaryBlock" class="section-block hidden">
+          <h3>Hybrid AI Tailored Summary</h3>
+          <p id="tailoredSummaryText" class="summary-box"></p>
+        </div>
+
+        <div class="action-row wrap">
+          <button id="saveJobBtn" class="btn btn-primary btn-sm">Save to Pipeline</button>
+          <button id="copyAnalysisBtn" class="btn btn-secondary btn-sm">Copy Analysis (.md)</button>
+          <button id="draftResumeBtn" class="btn btn-accent btn-sm">Draft Resume (AI)</button>
+        </div>
+      </div>
+
+      <div id="resumeDraftCard" class="card hidden">
+        <div class="card-header-row">
+          <h2>Tailored Resume Draft</h2>
+          <div class="btn-group">
+            <button id="copyDraftBtn" class="btn btn-secondary btn-sm">Copy</button>
+            <button id="downloadDraftBtn" class="btn btn-primary btn-sm">Download .md</button>
+          </div>
+        </div>
+        <pre id="resumeDraftOutput" class="draft-pre"></pre>
+      </div>
+    </section>
+
+    <!-- PIPELINE TAB -->
+    <section id="tab-pipeline" class="tab-panel">
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Search Averages &amp; Categories</h2>
+          <div class="btn-group">
+            <button id="exportCsvBtn" class="btn btn-secondary btn-sm">Export CSV</button>
+            <button id="clearJobsBtn" class="btn btn-danger-ghost btn-sm">Clear</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="kpi-val" id="kpiTotal">0</span>
+            <span class="kpi-lbl">Saved Jobs</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-val" id="kpiAvg">--</span>
+            <span class="kpi-lbl">Average ATS</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-val" id="kpiPriority">0</span>
+            <span class="kpi-lbl">Priority Apply</span>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>Average Score by Track</h3>
+          <div id="trackAverages" class="track-list muted small">No saved jobs yet.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Saved Jobs</h2>
+          <select id="tierFilter" class="select-sm">
+            <option value="ALL">All Categories</option>
+            <option value="Priority Apply">Priority Apply</option>
+            <option value="Tailor & Apply">Tailor &amp; Apply</option>
+            <option value="Stretch / Gap Review">Stretch / Gap Review</option>
+          </select>
+        </div>
+        <div id="jobsList" class="jobs-list">
+          <p class="muted small">Analyze a job posting and click "Save to Pipeline" to track and categorize your search.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS / PROFILE TAB -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <h2>Verified Candidate Profile</h2>
+        <p class="muted small">
+          Personal profile data stays local to your browser/machine and is git-ignored. Import your <code>candidate-profile.md</code> from <code>human-resume</code> or JSON below.
+        </p>
+        <div id="profileSummaryBox" class="profile-summary"></div>
+
+        <div class="action-row wrap">
+          <label class="btn btn-primary btn-sm file-btn">
+            Import .md / .json
+            <input id="profileFileInput" type="file" accept=".md,.markdown,.json,.txt" hidden />
+          </label>
+          <button id="reloadLocalProfileBtn" class="btn btn-secondary btn-sm">Load Bundled Local</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Hybrid AI (Gemini API)</h2>
+        <p class="muted small">
+          Optional. Deterministic ATS scoring works offline without a key. Add a Gemini API key (stored locally in <code>chrome.storage.local</code>) for semantic scoring and natural-prose resume drafting.
+        </p>
+        <label class="field">
+          <span>Gemini API Key</span>
+          <input id="geminiApiKey" type="password" placeholder="AIza..." autocomplete="off" />
+        </label>
+        <div class="field">
+          <div class="field-label-row">
+            <span>Gemini Model</span>
+            <button id="refreshModelsBtn" type="button" class="link-btn">Refresh live</button>
+          </div>
+          <select id="geminiModel">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Fallback)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (Fallback)</option>
+          </select>
+          <span id="modelsStatus" class="field-hint">Enter API key to load live Gemini models.</span>
+        </div>
+        <div class="action-row">
+          <button id="saveSettingsBtn" class="btn btn-primary btn-sm">Save AI Settings</button>
+          <button id="clearApiKeyBtn" class="btn btn-danger-ghost btn-sm">Clear Key</button>
+        </div>
+        <p id="settingsStatus" class="status-line"></p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

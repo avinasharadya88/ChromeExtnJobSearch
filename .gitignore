@@ -1,0 +1,16 @@
+# macOS & Xcode
+.DS_Store
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+*.moved-aside
+
+# Local candidate profile data (private, never commit)
+Extension/profile/candidate-profile.local.json
+Extension/profile/candidate-profile.local.md
+ChromeExtn/Resources/ChromeExtension/profile/candidate-profile.local.json
+ChromeExtn/Resources/ChromeExtension/profile/candidate-profile.local.md
+*.local.json
+*.local.md
+.env

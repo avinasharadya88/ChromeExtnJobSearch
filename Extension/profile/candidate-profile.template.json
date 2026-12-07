@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "source": "human-resume template (replace or import your candidate-profile.md in the extension)",
+  "contact": {
+    "name": "Candidate Name",
+    "headline": "Senior Product Manager | Program Manager | Engineering Manager",
+    "domainFocus": "AI Products | Data Platforms | Safety-Critical Systems",
+    "location": "City, Country",
+    "email": "candidate@example.com",
+    "linkedin": "",
+    "github": ""
+  },
+  "summary": "Experienced product, program, and engineering leader with a background in data platforms, APIs, and regulated systems.",
+  "careerHighlights": [
+    "Led product strategy, roadmaps, and cross-functional delivery across platform and API initiatives."
+  ],
+  "coreExpertise": {
+    "Product Management": ["product strategy", "roadmaps", "discovery", "prioritization", "APIs", "data products"],
+    "Program & Engineering Management": ["program planning", "delivery governance", "risk management", "dependency management"],
+    "AI & Data Products": ["generative ai", "databricks", "delta sharing", "data governance", "geospatial data"],
+    "Regulated Systems": ["compliance", "requirements traceability", "functional safety", "verification and validation"]
+  },
+  "experience": [
+    {
+      "title": "Senior Product Manager",
+      "company": "Example Company",
+      "location": "City, Country",
+      "dates": "2022 to Present",
+      "bullets": [
+        "Owned product strategy, roadmap, requirements, and delivery for platform APIs and governed data products."
+      ]
+    }
+  ],
+  "projects": [],
+  "aiCapabilities": [
+    "Generative AI use-case discovery, rapid prototyping, and AI-assisted requirements engineering."
+  ],
+  "technicalSkills": [
+    "Python",
+    "TypeScript",
+    "REST APIs",
+    "SQL",
+    "Databricks",
+    "Jira",
+    "Aha!",
+    "Confluence",
+    "Agile",
+    "Scrum"
+  ],
+  "leadership": [
+    "Cross-functional team leadership and executive stakeholder communication."
+  ],
+  "education": [
+    {
+      "degree": "MBA / Bachelor of Engineering",
+      "institution": "University",
+      "dates": "2010 to 2014"
+    }
+  ],
+  "certifications": [
+    "Certified Scrum Product Owner (CSPO)"
+  ],
+  "internationalExperience": [],
+  "yearsOfExperience": 10
+}

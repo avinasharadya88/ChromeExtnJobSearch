@@ -1,0 +1,10 @@
+{
+  "name": "human-resume-chrome-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "sync-profile": "node scripts/sync_local_profile.mjs"
+  }
+}

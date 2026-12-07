@@ -6,38 +6,13 @@
 //
 
 import SwiftUI
-import SwiftData
-import UniformTypeIdentifiers
 
 @main
 struct ChromeExtnApp: App {
     var body: some Scene {
-        DocumentGroup(editing: .itemDocument, migrationPlan: ChromeExtnMigrationPlan.self) {
+        WindowGroup {
             ContentView()
         }
+        .windowResizability(.contentSize)
     }
-}
-
-extension UTType {
-    static var itemDocument: UTType {
-        UTType(importedAs: "com.example.item-document")
-    }
-}
-
-struct ChromeExtnMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [VersionedSchema.Type] = [
-        ChromeExtnVersionedSchema.self,
-    ]
-
-    static var stages: [MigrationStage] = [
-        // Stages of migration between VersionedSchema, if required.
-    ]
-}
-
-struct ChromeExtnVersionedSchema: VersionedSchema {
-    static var versionIdentifier = Schema.Version(1, 0, 0)
-
-    static var models: [any PersistentModel.Type] = [
-        Item.self,
-    ]
 }
